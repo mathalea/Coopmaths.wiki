@@ -1,15 +1,29 @@
-Ce dépôt Github contient toutes les sources pour générer le site Coopmaths.fr avec HUGO.
+Ce dépôt Github contient toutes les sources pour générer le site Coopmaths.fr.
 
-En plus des ressources statiques pour aider les élèves à travailler les mathématiques, un certain nombre d'exercices sont générés de manière aléatoire.
 
-## Fonctionnement de MathALEA
+## Partie statique
 
-Les exercices sont définis dans `/static/include/mathalea_exercices.js`.
+La partie statique est générée par HUGO à partir de fichiers écrits en Markdown. Vous retrouverez son explication sur la page [Pages statiques de Coopmaths.fr](Pages-statiques-de-Coopmaths.fr) de ce wiki 
 
-Ils peuvent ensuite être affichés dans le navigateur (sous forme classique <https://coopmaths.fr/mathalea.html> ou en diaporama chronométré <https://coopmaths.fr/cm.html>) ou on peut récupérer leur code LaTeX (<https://coopmaths.fr/mathalealatex.html>)
 
-Un booléen **sortie_HTML** est défini sur chaque page qui utilise MathALEA car tous les codes LaTeX ne peuvent pas être affichés dans les navigateurs par KaTeX (voir les [limitations](https://katex.org/docs/supported.html)). Suivant la valeur de ce booléen le code LaTeX pourra être différent.
+## Exercices à données aléatoires
 
-À noter que certains exercices ne sont disponibles que en mode web (ceux qui utilisent de la géométrie dynamique) et d'autres que en mode LaTeX (ceux qui nécessitent des macros comme pour le calcul posé ou les droites graduées).
+Dans la rubrique MathALEA du site, il y a plusieurs exercices de mathématiques à **données aléatoires** générés en javascript par les fichiers suivants : 
+
+* `/static/include/mathalea_exercices.js` : pour la création des énoncés
+
+* `/static/include/mathalea.js` : pour la gestion de l'affichage dynamique des exercices et des divers formulaires de paramétrage sur `exercice.html`, `mathalea.html` et `mathalealatex.html`
+
+* `/static/include/mathalea_outils.js` : pour les fonctions utiles à la création des exercices
+
+* `/static/include/mathalea_diaporama.js` pour la gestion de l'affichage des exercices sous la forme d'un diaporama chronométré sur `cm.html`
+
+* `/static/include/alacarte.js` pour la gestion de l'affichage des exercices sur  `alacarte/`
+
+## Documentation
 
 * [Création d'un exercice](Création-d'un-exercice)
+
+* [Fonctions communes](Fonctions) disponibles dans `/static/include/mathalea_outils.js`
+
+
