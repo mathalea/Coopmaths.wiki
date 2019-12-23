@@ -12,3 +12,4 @@ Un booléen **sortie_HTML** est défini sur chaque page qui utilise MathALEA car
 
 À noter que certains exercices ne sont disponibles que en mode web (ceux qui utilisent de la géométrie dynamique) et d'autres que en mode LaTeX (ceux qui nécessitent des macros comme pour le calcul posé ou les droites graduées).
 
+* [Création d'un exercice](Création-d'un-exercice)
