@@ -1,14 +1,10 @@
-# Documentation de Math.ALEA
+Ce dépôt Github contient toutes les sources pour générer le site Coopmaths.fr avec HUGO.
 
-## Liste des fonctions disponibles pour la création d'exercices
+En plus des ressources statiques pour aider les élèves à travailler les mathématiques, un certain nombre d'exercices sont générés de manière aléatoire.
 
-* randint(min,max)
+## Fonctionnement de MathALEA
 
-Un entier aléatoire compris entre min et max.
+Les exercices sont définis dans /static/include/mathalea_exercices.js
 
-* creer_couples(E1, E2, nombre_de_couples_min = 10)
-
-Créer tous les couples possibles avec un élément de E1 et un élément de E2
-
-L'ordre est pris en compte, donc on pourra avoir (3,4) et (4,3). Si le nombre de couples possibles est inférieur à nombre_de_couples_min alors on concatène 2 fois la même liste mais avec des ordres différents.
+Un booléen **sortie_HTML** est défini sur chaque page qui utilise MathALEA car tous les codes LaTeX ne peuvent pas être affichés dans les navigateurs par KaTeX (voir les [limitations](https://katex.org/docs/supported.html)).
 
