@@ -3,7 +3,7 @@
 ## Hasard
 
 * randint(min,max) => Un entier aléatoire compris entre min et max.
-* choice(liste) => Un élément au hasard de la *liste* : `choice([1,2,3])`
+* choice(liste) => Un élément au hasard de la **liste** : `choice([1,2,3])`
 * prenomF() => Un prénom féminin
 * prenomM() => Un prénom masculin
 * prenom() => Un prénom
