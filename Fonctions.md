@@ -33,19 +33,10 @@
 * arrondi_virgule(nombre, precision=2) : renvoit un arrondi sous la forme d'un string avec une virgule comme séparateur décimal
 * calcul(expression) : pour s'assurer qu'il n'y a pas d'erreur dans les calculs avec des décimaux (utilise Algebrite)
 
-* minToHour(minutes)
+* minToHour(minutes) : minToHour(66)=>"1 h 06" minToHour(24)=>"24 min"
 
-    minToHour(66)
-    >> "1 h 06"
-    minToHour(24)
-    >> "24 min"
+* minToHoraire(minutes) : minToHoraire(66)=>"1 h 06" minToHoraire(24)=>"0 h 24 "
 
-* minToHoraire(minutes)
-
-    minToHoraire(66)
-    >> "1 h 06"
-    minToHoraire(24)
-    >> "0 h 24 "
 
 * pgcd(a,b)
 
