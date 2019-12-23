@@ -1,3 +1,5 @@
+Un exercice est un objet de la classe exercice. Il a plusieurs attributs (son titre, son énoncé, sa correction...) et une méthode `nouvelle_version()` qui crée un énoncé aléatoire.
+
 ## Classe exercice
 
 ### Attributs des exercices
@@ -28,3 +30,51 @@
 ### Méthode
 
 `this.nouvelle_version = function(){}` c'est dans cette fonction que l'on détermine les valeurs numériques, l'énoncé et la correction d'un exercice.
+
+### Exemple
+
+Voici le code d'un exercice très simple où il faudra ajouter 9 à un entier entre 1 et 99 qui ne soit pas un multiple de 10.
+
+```js
+function Ajouter9(){
+	Exercice.call(this); // Héritage de la classe Exercice()
+	this.titre = "Ajouter 9";
+	this.consigne = "Calculer";
+	this.nb_questions = 10;
+	this.nb_cols = 2;
+	this.nb_cols_corr = 2;
+
+	this.nouvelle_version = function(){
+		this.liste_questions = []; // Vide la liste de questions
+		this.liste_corrections = []; // Vide la liste de questions corrigées
+
+		for (let i = 0, texte, texte_corr, a, b, cpt=0; i < this.nb_questions && cpt<50; ) {
+			// on déclare les variables utilisées dans la boucle
+			// i correspond au numéro de la question -1
+			// cpt est un compteur de fois où on génère une question déjà posées
+			// pour éviter une boucle infinie, on limite à 50 le nombre d'essais pour générer une question jamais posée
+			a = randint(0,9)*10+randint(1,9)
+			// on choisit un nombre au hasard qui a entre 0 et 9 comme chiffre des dizaines et entre 1 et 9 comme chiffre des unités
+			texte = `$${a}+9$`
+			// énoncé 
+			// Rappel ${a} permet de récupérer la valeur de a dans un littéral de gabarit définit entre accents graves
+			texte_corr = `$${a}+9=${a+9}$`
+			// la correction de la question
+			
+			if (this.liste_questions.indexOf(texte)==-1){ // Si la question n'a jamais été posée, on en créé une autre
+				this.liste_questions.push(texte); // Sinon on enregistre la question dans liste_questions
+				this.liste_corrections.push(texte_corr); // On fait pareil pour la correction
+				i++; // On passe à la question suivante
+			}
+			cpt++;	// Sinon on incrémente le compteur d'essai pour avoir une question nouvelle
+		}
+		liste_de_question_to_contenu(this); // La liste de question et la liste de la correction
+		// sont transformés en chaine de caractère (avec une liste HTML ou LaTeX suivant le contexte)
+	}
+	//this.besoin_formulaire_numerique = ['Niveau de difficulté',3];
+	// On aurait pu ajouter un formulaire pour régler le niveau de difficulté à l'aide de l'attribut this.sup
+}
+
+```
+
+Le résultat est visible sur <http://coopmaths.fr/exCM005>
