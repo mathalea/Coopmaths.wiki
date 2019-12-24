@@ -22,6 +22,8 @@ Dans la rubrique MathALEA du site, il y a plusieurs exercices de mathématiques 
 
 ## Documentation
 
+* [Tester les exercices en local](Tester-les-exercices-en-local)
+
 * [Création d'un exercice](Création-d'un-exercice)
 
 * [Fonctions communes](Fonctions) disponibles dans `/static/include/mathalea_outils.js`
