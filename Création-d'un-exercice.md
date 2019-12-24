@@ -88,3 +88,80 @@ Les exercices peuvent être affichés dans le navigateur (sous forme classique <
 Un booléen **sortie_HTML** est défini sur chaque page qui utilise MathALEA car tous les codes LaTeX ne peuvent pas être affichés dans les navigateurs par KaTeX (voir les [limitations](https://katex.org/docs/supported.html)). Suivant la valeur de ce booléen le code LaTeX pourra être différent.
 
 À noter que certains exercices ne sont disponibles que en mode web (ceux qui utilisent de la géométrie dynamique) et d'autres que en mode LaTeX (ceux qui nécessitent des macros comme pour le calcul posé ou les droites graduées).
+
+### Liste des exercices
+
+Dans la première ligne de `static/include/mathalea_exercices.js`, on définit un dictionnaire `liste_des_exercices_disponibles` contenant tous les exercices avec l'identifiant qui sera utilisé pour les appeler.
+
+Suivant la page appelée, les exercices qui n'ont pas de version HTML ou pas de version LaTeX sont supprimés du dictionnaire.
+
+### Variante des exercices
+
+Afin de pouvoir appeler un exercice avec une modification (de son niveau de difficulté, de son titre...), on peut en définir une variante.
+
+```js
+function Reglages_6M23(){
+	Exercice_conversions_aires.call(this);
+	this.sup = 3;
+	this.nb_cols_corr = 1;
+}
+```
+
+Ainsi, on appellera l'exercice sur les conversions d'aire en imposant le niveau 3 de difficulté et en ayant qu'une seule colonne dans la correction.
+
+
+### Plusieurs types de questions
+
+Voici un exemple d'exercices avec un hasard finement contrôlé.
+
+```js
+this.nouvelle_version = function(){
+		this.liste_questions = []; // Liste de questions
+		this.liste_corrections = []; // Liste de questions corrigées
+
+		let type_de_questions_disponibles = [1,2,3,4] // À noter que l'on aurait pu faire [1,1,1,2] pour avoir 3 questions de type 1 et 1 question de type 2
+		let liste_type_de_questions = combinaison_listes(type_de_questions_disponibles,this.nb_questions) // Tous les types de questions sont posées mais l'ordre diffère à chaque "cycle"
+		
+		for (let i = 0, texte, texte_corr, cpt=0, a, b, c, d,e ,f, g, x, y; i < this.nb_questions && cpt<50; ) {
+			type_de_questions = liste_type_de_questions[i];
+			switch (type_de_questions){
+                        // Cas par cas, on définit le type de nombres que l'on souhaite
+                        // Combien de chiffres ? Quelles valeurs ?
+				case 1 : // xxx * xx,x chiffres inférieurs à 5
+					a = randint(2,5)*100+randint(2,5)*10+randint(2,5)
+                                        // Il n'y a que des entiers JS gèrera très bien le calcul
+					b = calcul(randint(2,5)*10+randint(2,5)+randint(2,5)/10)
+                                        // Dès qu'il y a des nombres décimaux JS peut faire des erreurs
+                                        // d'où l'utilisation de la fonction calcul qui s'appuiera sur Algebrite
+					break ;
+				case 2 : // xx,x * x,x 
+					a = calcul(randint(2,9)*10+randint(2,9)+randint(2,9)/10)
+					b = calcul(randint(6,9)+randint(6,9)/10)
+					break ;
+				case 3 : // x,xx * x0x 
+					a = calcul(randint(2,9)+randint(2,9)/10+randint(2,9)/100)
+					b = calcul(randint(2,9)*100+randint(2,9))
+					break ;
+				case 4 : // 0,xx * x,x 
+					a = calcul(randint(2,9)/10+randint(2,9)/100)
+					b = calcul(randint(2,9)+randint(2,9)/10)
+					break ;
+			}
+                        // Les nombres étant définis, il ne reste plus qu'à écrire l'énoncé
+			texte = `$${tex_nombre(a)}\\times${tex_nombre(b)}$`;
+			sortie_html ? texte_corr = `$${tex_nombre(a)}\\times${tex_nombre(b)}=${tex_nombrec(a*b)}$` : texte_corr =`$\\opmul[decimalsepsymbol={,}]{${a}}{${b}}$`;
+                        // La correction en mode HTML avec le résultat en ligne
+                        // et celle en mode LaTeX qui appelle la macro qui posera le calcul
+					
+			
+			if (this.liste_questions.indexOf(texte)==-1){ // Si la question n'a jamais été posée, on en créé une autre
+				this.liste_questions.push(texte);
+				this.liste_corrections.push(texte_corr);
+				i++;
+			}
+			cpt++;	
+		}
+		liste_de_question_to_contenu(this);
+	}
+```
+
