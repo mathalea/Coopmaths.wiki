@@ -83,7 +83,7 @@ Le résultat est visible sur <http://coopmaths.fr/exCM005>
 ### Exercice LaTeX ou exercice HTML ?
 
 
-Les exercices peuvent être affichés dans le navigateur (sous forme classique <https://coopmaths.fr/mathalea.html> ou en diaporama chronométré <https://coopmaths.fr/cm.html>) ou compiler en pdf à partir des sources en LaTeX (<https://coopmaths.fr/mathalealatex.html>).
+Les exercices peuvent être affichés dans le navigateur (sous forme classique <https://coopmaths.fr/mathalea.html> ou en diaporama chronométré <https://coopmaths.fr/cm.html>) ou compilés en pdf à partir des sources en LaTeX (<https://coopmaths.fr/mathalealatex.html>).
 
 Un booléen **sortie_HTML** est défini sur chaque page qui utilise MathALEA car tous les codes LaTeX ne peuvent pas être affichés dans les navigateurs par KaTeX (voir les [limitations](https://katex.org/docs/supported.html)). Suivant la valeur de ce booléen le code LaTeX pourra être différent.
 
